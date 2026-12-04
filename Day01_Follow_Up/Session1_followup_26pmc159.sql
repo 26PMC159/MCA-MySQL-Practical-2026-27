@@ -1,7 +1,7 @@
 /*
 --------------------------------------------------
 Course       : MySQL Practical
-Session      : Day 01 - MySQL Basics
+Session      : Day 01 - MySQL Basics Follow Up
 Topic        : Populating the Database
 Purpose      : Inserting more data into the tables
 Author       : Vrinda P
