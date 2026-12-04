@@ -8,7 +8,7 @@ Author       : Vrinda P
 Date         : 02-12-2026
 --------------------------------------------------
 */
-
+use college_db;
 CREATE TABLE course
 (
     course_id INT PRIMARY KEY AUTO_INCREMENT,
