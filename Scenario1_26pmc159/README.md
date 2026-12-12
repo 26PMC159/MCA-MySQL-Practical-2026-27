@@ -1,147 +1,187 @@
-CityCare Hospital Database – MySQL Practical
-1. Practical Overview
-Date: 05 December 2026
-Student: Vrinda P
-Register Number: 26PMC159
-Database: citycare_db
+# CityCare Hospital Database – MySQL Practical
 
-Aim
-To create a hospital database using MySQL and understand how SQL constraints maintain data accuracy and consistency.
+## 1. Practical Overview
 
-Problem Statement
-A hospital needs to maintain information about its departments, doctors, patients, and appointments. Without proper database rules, duplicate information, invalid values, and incorrect relationships may be stored.
+| Details | Information |
+|---|---|
+| Practical Date | 05 December 2026 |
+| Student Name | Vrinda P |
+| Register Number | 26PMC159 |
+| Database Name | citycare_db |
+| DBMS | MySQL |
+| Tool Used | MySQL Workbench |
 
-Solution
-We create a relational database with four tables and apply SQL constraints to prevent invalid data.
+## 2. Aim
 
-2. Database and Table Creation
-Database
+To create a hospital database using MySQL and understand how SQL constraints maintain data accuracy, consistency, and integrity.
+
+## 3. Problem Statement
+
+A hospital needs to maintain information about its departments, doctors, patients, and appointments.
+
+Without proper database rules, duplicate information, invalid values, and incorrect relationships may occur. Therefore, a relational database is designed using MySQL to store hospital information systematically and maintain data integrity using appropriate constraints.
+
+## 4. Database Design
+
+The database `citycare_db` contains the following tables:
+
+| Table Name | Description |
+|---|---|
+| department | Stores hospital department details. |
+| doctor | Stores doctor information and department details. |
+| patient | Stores patient information. |
+| appointment | Stores appointment details and connects patients with doctors. |
+
+### 4.1 Creating the Database
+
+The following SQL commands were used to create and select the database:
+
+```sql
 CREATE DATABASE citycare_db;
 USE citycare_db;
-Explanation: Creates the hospital database and selects it for further operations.
+```
 
-Expected Result: The database is created and selected successfully.
+### 4.2 Database and Table Creation Screenshots
 
-Tables
-Table	Purpose
-department	Stores department information
-doctor	Stores doctor information
-patient	Stores patient information
-appointment	Stores appointment information
-Screenshot – Database and Tables
+The database and table creation process was performed using MySQL Workbench.
 
-![alt text](<Screenshot 2026-12-08 221147.png>)
-![alt text](<Screenshot 2026-12-08 221428.png>)
-![alt text](<Screenshot 2026-12-08 222618.png>)
-![alt text](<Screenshot 2026-12-08 222759.png>)
-![alt text](<Screenshot 2026-12-08 222931.png>)
-![alt text](image.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
-![alt text](image-3.png)
+**Screenshots:**
 
-3. SQL Constraints Used
-3.1 PRIMARY KEY
-Problem: Two records should not have the same primary ID.
+- `Screenshot 2026-12-08 221147.png`
+- `Screenshot 2026-12-08 221428.png`
+- `Screenshot 2026-12-08 222618.png`
+- `Screenshot 2026-12-08 222759.png`
+- `Screenshot 2026-12-08 222931.png`
+- `image.png`
+- `image-1.png`
+- `image-2.png`
+- `image-3.png`
 
-Solution: PRIMARY KEY uniquely identifies each record.
+## 5. SQL Constraints Used
 
-Expected Result: Duplicate primary key values are rejected.
+The following constraints were implemented to maintain data integrity.
 
-3.2 AUTO_INCREMENT
-Purpose: Automatically generates a new ID when a record is inserted.
+| Constraint | Purpose |
+|---|---|
+| PRIMARY KEY | Uniquely identifies each record in a table. |
+| AUTO_INCREMENT | Automatically generates numeric ID values. |
+| NOT NULL | Prevents a column from storing NULL values. |
+| UNIQUE | Prevents duplicate values in a column. |
+| FOREIGN KEY | Establishes relationships between tables. |
+| CHECK | Ensures that values satisfy specified conditions. |
+| DEFAULT | Assigns a default value when no value is provided. |
 
-Expected Result: MySQL generates the next available ID.
+### 5.1 Primary Key
 
-3.3 NOT NULL
-Problem: Important information should not be left empty.
+A primary key uniquely identifies every record in a table. Duplicate and NULL values are not allowed.
 
-Solution: NOT NULL prevents inserting NULL into a required column.
+### 5.2 Foreign Key
 
-Expected Result: MySQL rejects the insertion when a required value is missing.
+A foreign key establishes a relationship between two tables and maintains referential integrity.
 
-3.4 UNIQUE
-Problem: Duplicate phone numbers should not be accepted where uniqueness is required.
+### 5.3 Unique Constraint
 
-Solution: UNIQUE prevents duplicate values in the specified column.
+The UNIQUE constraint prevents duplicate values from being inserted into a column, such as a phone number.
 
-Expected Result: MySQL returns duplicate-entry error 1062.
+### 5.4 Check Constraint
 
-3.5 FOREIGN KEY
-Problem: A doctor should not be assigned to a department that does not exist.
+The CHECK constraint ensures that inserted values satisfy a specified condition, such as allowing only valid blood group values.
 
-Solution: FOREIGN KEY connects related tables and checks whether the referenced record exists.
+### 5.5 Default Constraint
 
-Expected Result: MySQL rejects an invalid reference with error 1452.
+The DEFAULT constraint automatically assigns a predefined value when a value is not explicitly provided.
 
-3.6 CHECK
-Problem: Invalid values, such as an unsupported blood group, should not be accepted.
+## 6. Inserting Records
 
-Solution: CHECK validates data against a specified condition.
+Sample records were inserted into the department, doctor, patient, and appointment tables.
 
-Expected Result: MySQL returns check constraint error 3819 when the condition is violated.
+The INSERT statements were executed to populate the tables with hospital-related information.
 
-3.7 DEFAULT
-Purpose: Automatically assigns a predefined value when an optional column is not provided.
+### 6.1 Screenshots – Inserted Records
 
-Expected Result: MySQL inserts the default value.
+- `image-4.png`
+- `image-5.png`
+- `image-6.png`
+- `image-7.png`
 
-4. Inserting Sample Records
-Insert sample records into the department, doctor, patient, and appointment tables.
+## 7. Constraint Testing
 
-Explanation: INSERT INTO is used to add new records to a table.
+Different experiments were performed to verify whether the constraints were working correctly.
 
-Expected Result: The records are stored successfully if all constraints are satisfied.
+| Constraint Tested | Experiment | Expected Result |
+|---|---|---|
+| PRIMARY KEY | Insert a duplicate ID. | Duplicate entry error. |
+| NOT NULL | Insert a record without a required value. | NULL value error. |
+| UNIQUE | Insert an already existing phone number. | Duplicate entry error (1062). |
+| FOREIGN KEY | Insert a record with a non-existing referenced ID. | Foreign key constraint error (1452). |
+| CHECK | Insert an invalid blood group value. | CHECK constraint violation (3819). |
+| DEFAULT | Insert a record without specifying a default column value. | Default value is assigned. |
 
-Screenshot – Inserted Records
+These experiments demonstrate how MySQL prevents invalid data from being stored in the database.
 
-![alt text](image-4.png)
-![alt text](image-5.png)
-![alt text](image-6.png)
-![alt text](image-7.png)
+**Important Observation:**
 
+An error message during constraint testing does not necessarily indicate a failure of the practical. It shows that the database is successfully preventing invalid data.
 
-5. Constraint Testing and Error Handling
-This section demonstrates how the database handles invalid data.
+### 7.1 Screenshots – Constraint Testing
 
-Test	Problem	Expected MySQL result
-Foreign key test	Referencing a non-existing department ID	Error 1452
-CHECK test	Inserting an invalid blood group	Error 3819
-UNIQUE test	Inserting a duplicate phone number	Error 1062
-NOT NULL test	Leaving a required column empty	NOT NULL constraint error
-Why did these errors occur?
-These errors are not database failures. They show that the constraints are working and preventing invalid records from being inserted.
+- `image-8.png`
+- `image-9.png`
+- `image-10.png`
+- `image-11.png`
 
-Screenshots – Constraint Testing
+## 8. Database Verification
 
-![alt text](image-8.png)
-![alt text](image-9.png)
-![alt text](image-10.png)
-![alt text](image-11.png)
+The following SQL commands were used to verify the database and its contents.
 
-6. Verifying the Database
+```sql
+USE citycare_db;
+
 SHOW TABLES;
 
 SELECT * FROM department;
+
 SELECT * FROM doctor;
+
 SELECT * FROM patient;
+
 SELECT * FROM appointment;
-Explanation: SELECT retrieves records from the tables. SHOW TABLES displays the tables available in the selected database.
+```
 
-Expected Result: The database tables and their stored records are displayed.
+These commands help verify that all tables were created successfully and that the inserted records are available.
 
-7. What We Learned
-How to create a database and tables in MySQL.
-How to establish relationships between tables.
-How to use PRIMARY KEY and FOREIGN KEY.
-How to apply NOT NULL, UNIQUE, CHECK, DEFAULT, and AUTO_INCREMENT.
-How to test database constraints.
-How to identify and understand MySQL error messages.
-How constraints help maintain data integrity.
-8. Conclusion
-The CityCare Hospital Database practical demonstrates how MySQL can be used to create and manage a relational database. By applying SQL constraints and testing invalid records, we understand how a database prevents duplicate, incomplete, and inconsistent information.
+## 9. Learning Outcomes
 
-Technology Used: MySQL
-Practical: CityCare Hospital Database
-Prepared by: Vrinda P
-Register Number: 26PMC159
+Through this practical, I learned to:
+
+- Create and select a database using MySQL.
+- Design a relational database for a hospital management system.
+- Create tables with suitable data types.
+- Implement PRIMARY KEY and AUTO_INCREMENT.
+- Apply NOT NULL and UNIQUE constraints.
+- Establish relationships using FOREIGN KEY.
+- Validate data using CHECK constraints.
+- Assign default values using DEFAULT.
+- Insert records into database tables.
+- Test constraints using valid and invalid values.
+- Understand how MySQL maintains data integrity.
+
+## 10. Conclusion
+
+The CityCare Hospital Database was successfully designed and implemented using MySQL. The practical provided an understanding of database creation, table relationships, record insertion, and the implementation of SQL constraints.
+
+The constraint testing experiments demonstrated how MySQL maintains data accuracy and consistency by preventing duplicate, missing, and invalid data.
+
+## 11. Software Requirements
+
+| Software | Purpose |
+|---|---|
+| MySQL Community Server | Database management system. |
+| MySQL Workbench | Writing and executing SQL queries. |
+| Windows | Operating system. |
+
+---
+
+**Course:** MCA MySQL Practical (2026–2027)  
+**Student:** Vrinda P  
+**Register Number:** 26PMC159
