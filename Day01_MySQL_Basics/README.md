@@ -325,6 +325,8 @@ The session focuses on understanding TRUNCATE TABLE and DROP TABLE operations, m
 | `TRUNCATE TABLE` | Removes all records while preserving table structure |
 | `SELECT COUNT(*)` | Counts the total number of records |
 
+
+
 ### 2. DELETE vs TRUNCATE
 
 | Operation | Description |
